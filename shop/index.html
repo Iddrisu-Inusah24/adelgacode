@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adelgacode Electroniques</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chargers, power banks, headphones and cables. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#172033;--mute:#556074;--line:#dde1e8;--brand:#14284b;--on:#fff;--wa:#0f7a43}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f141d;--card:#18202d;--ink:#edf0f5;--mute:#a7b0c0;--line:#2a3446;--brand:#dbe5f7;--on:#14284b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(14px,4vw,28px)}
+header{background:#14284b;color:#fff;padding:clamp(24px,5vw,44px) 0}
+h1{font:700 clamp(24px,4.5vw,36px)/1.2 Sora,system-ui,sans-serif;margin:0 0 6px;overflow-wrap:anywhere}
+header p{margin:0;color:#c9d3e6;max-width:56ch}
+.chips{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.chips button{flex:none;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);padding:14px 0 11px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px;padding:24px 0 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.zoom{display:block;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);background:#fff;cursor:zoom-in}
+.zoom img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+h2{font:600 17px/1.35 Sora,system-ui,sans-serif;margin:0}
+.body p{margin:0;color:var(--mute);font-size:15px}
+.body p.price{color:var(--ink);font-size:20px;font-weight:700}
+ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute)}
+.order{margin-top:auto;display:flex;justify-content:center;align-items:center;gap:8px;min-height:46px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;border-radius:6px}
+.order.out{background:var(--line);color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:24px 0 96px;color:var(--mute);font-size:18px}
+.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:3;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+a:focus-visible,button:focus-visible{outline:3px solid #e0a100;outline-offset:2px}
+.zoom:focus-visible{outline-offset:-4px}
+svg{width:20px;height:20px;fill:currentColor}
+dialog{border:0;padding:0;border-radius:8px;background:var(--card);color:var(--ink);width:min(92vw,760px);max-height:94vh;max-height:94dvh}
+dialog::backdrop{background:rgba(8,12,20,.88)}
+dialog img{display:block;width:100%;max-height:78vh;max-height:78dvh;object-fit:contain;background:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px}
+.bar button{flex:none;border:0;background:var(--brand);color:var(--on);font:600 15px system-ui,sans-serif;padding:10px 18px;border-radius:6px;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap-reverse;gap:14px}
+.toplink{margin-left:auto;background:#f3d111;color:#14284b;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div>
+<h1 id="shopname">Adelgacode Electroniques</h1>
+<p>Chargers, power banks, headphones and cables. Order any item on WhatsApp.</p>
+</div>
+<!-- TOP BUTTON: put your link inside href="" and change the words if you like -->
+<a class="toplink" href="../index.html">Explore More</a>
+</div></header>
+<main class="wrap">
+<div class="chips" id="chips" role="group" aria-label="Filter products"></div>
+<div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<dialog id="viewer" aria-labelledby="vname"><img id="vimg" alt=""><div class="bar"><strong id="vname"></strong><button type="button" id="vclose">Close</button></div></dialog>
+<a class="float" id="float" target="_blank" rel="noopener" href="#">Chat on WhatsApp</a>
+
+<!-- Do not edit below. Edit products.js instead. -->
+<script src="products.js"></script>
+<script>
+var WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-3.5-.8-2.9-1.2-4.7-4.2-4.9-4.4-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg>';
+var list=PRODUCTS.slice(), cats=[], cur="All";
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function link(t){return "https://wa.me/"+SHOP.whatsapp+"?text="+encodeURIComponent(t)}
+function price(p){return Number(p.price)>0?SHOP.currency+" "+Number(p.price).toLocaleString("en-GH"):"Ask for price"}
+function render(){
+  cats=["All"];list.forEach(function(p){if(cats.indexOf(p.category)<0)cats.push(p.category)});
+  if(cats.indexOf(cur)<0)cur="All";
+  document.getElementById("chips").innerHTML=cats.map(function(c){return '<button type="button" data-c="'+esc(c)+'" aria-pressed="'+(c===cur)+'">'+esc(c)+'</button>'}).join("");
+  document.getElementById("grid").innerHTML=list.filter(function(p){return cur==="All"||p.category===cur}).map(function(p){
+    var msg="Hello "+SHOP.name+", I would like to order:\n\nProduct: "+p.name+"\nPrice: "+price(p)+"\nQuantity: 1\n\nPlease confirm it is available and how I can pay and receive it.";
+    var btn=p.soldOut?'<a class="order out">Sold out</a>':'<a class="order" target="_blank" rel="noopener" href="'+link(msg)+'">'+WA+'Order on WhatsApp</a>';
+    return '<article class="card"><button type="button" class="zoom" data-i="'+list.indexOf(p)+'" aria-label="Enlarge photo of '+esc(p.name)+'"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy"></button><div class="body"><h2>'+esc(p.name)+'</h2><p class="price">'+price(p)+'</p><p>'+esc(p.description)+'</p><ul>'+(p.features||[]).map(function(f){return '<li>'+esc(f)+'</li>'}).join("")+'</ul>'+btn+'</div></article>'}).join("");
+}
+function parseCSV(t){var r=[],row=[],c="",q=false,i,ch;for(i=0;i<t.length;i++){ch=t[i];
+  if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}
+  else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;row.push(c);r.push(row);row=[];c=""}else c+=ch}
+  if(c||row.length){row.push(c);r.push(row)}return r}
+function fromSheet(csv){
+  var rows=parseCSV(csv),h=rows.shift().map(function(x){return x.trim().toLowerCase()});
+  return rows.filter(function(r){return r[h.indexOf("name")]&&r[h.indexOf("name")].trim()}).map(function(r){
+    function g(k){var i=h.indexOf(k);return i<0?"":(r[i]||"").trim()}
+    return{name:g("name"),category:g("category")||"Products",price:parseFloat(g("price"))||0,description:g("description"),
+      features:g("features")?g("features").split("|").map(function(s){return s.trim()}):[],image:g("image"),
+      soldOut:/^(yes|true|sold ?out)$/i.test(g("soldout"))}})}
+document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest("button");if(b){cur=b.getAttribute("data-c");render()}});
+var viewer=document.getElementById("viewer");
+document.getElementById("grid").addEventListener("click",function(e){var b=e.target.closest(".zoom");if(!b)return;var p=list[b.getAttribute("data-i")],i=document.getElementById("vimg");i.src=p.image;i.alt=p.name;document.getElementById("vname").textContent=p.name;viewer.showModal()});
+viewer.addEventListener("click",function(e){if(e.target===viewer||e.target.id==="vclose")viewer.close()});
+document.title=SHOP.name;document.getElementById("shopname").textContent=SHOP.name;
+document.getElementById("foot").textContent=SHOP.name+", Ghana. Orders and enquiries on WhatsApp.";
+document.getElementById("float").href=link("Hello "+SHOP.name+", I have a question about your products.");
+render();
+if(SHOP.sheetUrl){fetch(SHOP.sheetUrl).then(function(r){return r.text()}).then(function(t){var s=fromSheet(t);if(s.length){list=s;render()}}).catch(function(){})}
+</script>
+</body>
+</html>
